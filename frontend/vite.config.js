@@ -12,6 +12,7 @@ export default defineConfig({
       data: path.resolve(__dirname, "src/data"),
       imgs: path.resolve(__dirname, "src/assets/images"),
       pages: path.resolve(__dirname, "src/pages"),
+      lib: path.resolve(__dirname, "src/lib"),
     },
   },
   server: {
@@ -19,5 +20,9 @@ export default defineConfig({
   },
   preview: {
     headers: { "X-Content-Type-Options": "nosniff" },
+  },
+  test: {
+    environment: "jsdom",
+    setupFiles: ["./vitest.setup.ts"],
   },
 });

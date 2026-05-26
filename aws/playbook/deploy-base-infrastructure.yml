@@ -22,9 +22,7 @@
           - base_infrastructure_stack_name is defined
           - domain_name is defined
           - region is defined
-          - aws_access_key_id is defined
-          - aws_secret_access_key is defined
-        fail_msg: "Missing required env vars: 'base_infrastructure_stack_name', 'domain_name', 'region', and/or AWS credentials."
+        fail_msg: "Missing required env vars: 'base_infrastructure_stack_name', 'domain_name', 'region'."
 
   tasks:
     - name: Deploy CloudFormation stack
@@ -35,8 +33,8 @@
         template: "{{ template_path }}"
         template_parameters:
           DomainName: "{{ domain_name }}"
-        aws_access_key_id: "{{ aws_access_key_id }}"
-        aws_secret_access_key: "{{ aws_secret_access_key }}"
+        # AWS credentials are provided via ambient environment (OIDC role assumption in CI).
+        # Do NOT add aws_access_key_id / aws_secret_access_key here; boto3 picks them up automatically.
       register: cf_output
 
     - name: Display stack outputs

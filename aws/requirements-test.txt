@@ -1,0 +1,4 @@
+pytest
+moto[dynamodb]
+boto3
+hypothesis

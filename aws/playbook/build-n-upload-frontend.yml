@@ -75,6 +75,10 @@
       ansible.builtin.command:
         cmd: npm run build:{{ env }}
         chdir: "{{ frontend_dir }}"
+      environment:
+        VITE_CONTACT_EMAIL: "{{ vite_contact_email }}"
+        VITE_CONTACT_PHONE: "{{ vite_contact_phone }}"
+        VITE_CONTACT_ADDRESS: "{{ vite_contact_address }}"
 
     - name: Ensure build directory exists
       ansible.builtin.stat:

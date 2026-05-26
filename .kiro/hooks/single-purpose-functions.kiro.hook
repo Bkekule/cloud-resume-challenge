@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "name": "Single Purpose Function Enforcer",
+  "description": "On every file save, reviews functions in the saved file and splits any that violate the single responsibility principle into focused, single-purpose functions.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.js",
+      "**/*.jsx",
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A file was just saved. Review every function in the file for single responsibility principle compliance. A function should do one thing only. If any function handles multiple concerns (e.g. fetching data AND transforming it AND updating state, or validating AND persisting AND notifying), split it into separate focused functions. Apply the changes directly to the file. Do not split functions that are already single-purpose."
+  }
+}

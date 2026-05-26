@@ -1,0 +1,38 @@
+{
+  "compilerOptions": {
+    "jsx": "react-jsx",
+    "strict": true,
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "types": [
+      "vite/client"
+    ],
+    "baseUrl": ".",
+    "paths": {
+      "comps/*": [
+        "src/components/*"
+      ],
+      "css/*": [
+        "src/assets/stylesheets/*"
+      ],
+      "data/*": [
+        "src/data/*"
+      ],
+      "imgs/*": [
+        "src/assets/images/*"
+      ],
+      "pages/*": [
+        "src/pages/*"
+      ],
+      "lib/*": [
+        "src/lib/*"
+      ]
+    }
+  },
+  "include": [
+    "src"
+  ]
+}

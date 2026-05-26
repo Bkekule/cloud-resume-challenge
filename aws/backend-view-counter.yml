@@ -89,20 +89,20 @@ Resources:
       Auth:
         DefaultAuthorizer: NONE
       Cors:
-        AllowOrigin: "'*'"
+        AllowOrigin: !Sub "'${WebPageOrigin}'"
         AllowMethods: "'GET,POST,OPTIONS'"
         AllowHeaders: "'Content-Type,Authorization'"
       GatewayResponses:
         DEFAULT_4XX:
           ResponseParameters:
             Headers:
-              Access-Control-Allow-Origin: "'*'"
+              Access-Control-Allow-Origin: !Sub "'${WebPageOrigin}'"
               Access-Control-Allow-Methods: "'GET,POST,OPTIONS'"
               Access-Control-Allow-Headers: "'Content-Type,Authorization'"
         DEFAULT_5XX:
           ResponseParameters:
             Headers:
-              Access-Control-Allow-Origin: "'*'"
+              Access-Control-Allow-Origin: !Sub "'${WebPageOrigin}'"
               Access-Control-Allow-Methods: "'GET,POST,OPTIONS'"
               Access-Control-Allow-Headers: "'Content-Type,Authorization'"
 

@@ -13,6 +13,9 @@ on:
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      id-token: write
+      contents: read
     env:
       PYTHONUNBUFFERED: 1
       ANSIBLE_PYTHON: /opt/pipx/venvs/ansible-core/bin/python
@@ -20,6 +23,11 @@ jobs:
     steps:
       - name: Checkout code
         uses: actions/checkout@v4
+      - name: Configure AWS credentials (OIDC)
+        uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
       - name: Setup Python 3.12
         uses: actions/setup-python@v5
         with:
@@ -28,11 +36,23 @@ jobs:
         run: |
           python -m pip install --upgrade pip
           pip install -qr render_data/requirements.txt
+      - name: Set up render_data virtual environment
+        run: |
+          python -m venv render_data/.venv
+          render_data/.venv/bin/pip install -q -r render_data/requirements.txt
       - name: Run render_data/tasks.py
         run: |
-          cd render_data
-          invoke convert-blogs-markdown-to-html
-          invoke convert-projects-markdown-to-html
+          render_data/.venv/bin/invoke convert-blogs-markdown-to-html
+          render_data/.venv/bin/invoke convert-projects-markdown-to-html
+      - name: Check content pipeline output is committed
+        run: |
+          git diff --exit-code frontend/src/data/blogsData.json frontend/src/data/projectsData.json || (echo "ERROR: JSON data files are out of sync with Markdown sources. Run the content pipeline locally (render_data/.venv/bin/invoke convert-blogs-markdown-to-html && render_data/.venv/bin/invoke convert-projects-markdown-to-html) and commit the updated JSON files." && exit 1)
+      - name: Run render_data tests
+        run: render_data/.venv/bin/pytest render_data/tests/ -v
+      - name: Run backend tests
+        run: |
+          pip install -qr aws/requirements-test.txt
+          pytest aws/tests/ -v
       - name: Install Ansible Python requirements
         run: |
           $ANSIBLE_PYTHON -m pip install -qr aws/bin/requirements.txt

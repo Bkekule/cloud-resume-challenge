@@ -1,12 +1,12 @@
 @import url("../breakpoints.css");
 
-body[location="projects"] main [class^="container "] {
+body.projects main [class^="container "] {
   & h2 {
     margin: 1rem;
   }
 }
 
-body[location="projects"] main .container {
+body.projects main .container {
   & article {
     display: grid;
     grid-template-columns: 2fr 1fr;
@@ -29,7 +29,7 @@ body[location="projects"] main .container {
 }
 
 @media (--phone) {
-  body[location="projects"] main .container {
+  body.projects main .container {
     padding: 0;
 
     & article {

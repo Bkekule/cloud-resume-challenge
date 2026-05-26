@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "name": "Optimal Data Structures & Algorithms Enforcer",
+  "description": "On every file save, reviews the code for suboptimal data structures and algorithms, applies improvements, and explains the reasoning with before/after complexity analysis.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.js",
+      "**/*.jsx",
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A file was just saved. Analyze the code for suboptimal data structures and algorithms. Look for patterns like: linear scans that could use a Set or Map for O(1) lookup, nested loops that could be flattened, repeated array searches that could use an index, sorting where a heap or different structure would be more efficient, or any other algorithmic inefficiency.\n\nIf you find improvements to make:\n1. Apply the changes directly to the file\n2. After making changes, add a comment block near each changed section explaining:\n   - What was changed and why\n   - The original time and space complexity (e.g. O(n²) time, O(1) space)\n   - The improved time and space complexity (e.g. O(n) time, O(n) space)\n   - A brief justification of the tradeoff\n\nIf the code is already optimal, do not modify it and do not add any comments."
+  }
+}

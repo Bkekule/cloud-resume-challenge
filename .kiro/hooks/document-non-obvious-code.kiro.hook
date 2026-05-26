@@ -1,0 +1,20 @@
+{
+  "enabled": true,
+  "name": "Non-Obvious Code Documenter",
+  "description": "On every file save, identifies non-obvious code manipulations and adds inline comments or docstrings to explain the intent and reasoning for human readers.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "**/*.js",
+      "**/*.jsx",
+      "**/*.ts",
+      "**/*.tsx",
+      "**/*.py"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "A file was just saved. Review the code and identify any non-obvious manipulations that a human reader would need explained. This includes:\n\n- Bitwise operations or bit manipulation tricks\n- Non-intuitive math or numeric transformations\n- Complex regex patterns\n- Clever but cryptic one-liners or chained expressions\n- Workarounds for known language quirks or browser/runtime bugs\n- Non-obvious use of closures, recursion, or higher-order functions\n- Magic numbers or constants without clear meaning\n- Unusual control flow (early returns, guard clauses, flag variables)\n- Side effects that aren't immediately apparent from the function signature\n- Any logic where the \"why\" is not obvious from the \"what\"\n\nFor each non-obvious section found, add a concise inline comment or docstring that explains:\n- What the code is doing\n- Why it is done this way (the intent or constraint driving the approach)\n\nRules:\n- Do NOT add comments to self-explanatory code (e.g. `// increment counter` above `count++`)\n- Keep comments concise — one to three lines is usually enough\n- Use the language's idiomatic comment style (// for JS/TS, # for Python)\n- If the code is already well-documented, do not modify it"
+  }
+}

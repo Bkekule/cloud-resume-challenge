@@ -1,7 +1,7 @@
 @import url("../breakpoints.css");
 @import url("https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap");
 
-body[location="home"] main .container {
+body.home main .container {
   align-items: center;
   gap: 1em;
 
@@ -82,14 +82,14 @@ body[location="home"] main .container {
 }
 
 @media (--phone) {
-  body[location="home"] main .container img.profile-picture {
+  body.home main .container img.profile-picture {
     padding: 0;
     max-width: 300px;
     max-height: 300px;
     align-self: center;
   }
 
-  body[location="home"] main .container .references {
+  body.home main .container .references {
     flex-direction: column;
 
     & .socials {
@@ -98,7 +98,7 @@ body[location="home"] main .container {
     }
   }
 
-  body[location="home"] main .container .view-counter {
+  body.home main .container .view-counter {
     margin-right: 0;
   }
 }

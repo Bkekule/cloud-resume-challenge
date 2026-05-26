@@ -1,6 +1,6 @@
 @import url("../breakpoints.css");
 
-body[location="posts"] main [class^="container "] .markdown {
+body.posts main [class^="container "] .markdown {
   display: flex;
   flex-direction: column;
   gap: 1em;
@@ -43,7 +43,7 @@ body[location="posts"] main [class^="container "] .markdown {
 }
 
 @media (--phone) {
-  body[location="posts"] main [class^="container "] .markdown {
+  body.posts main [class^="container "] .markdown {
     padding: 0;
 
     & h1 {

@@ -1,13 +1,16 @@
 {
   "stylelint.enable": true,
-  "stylelint.validate": ["css", "scss", "postcss"],
+  "stylelint.validate": [
+    "css",
+    "scss",
+    "postcss"
+  ],
   "editor.codeActionsOnSave": {
     "source.fixAll.stylelint": "explicit"
   },
+  "editor.tabSize": 2,
+  "files.autoSave": "onFocusChange",
   "files.associations": {
-    "**/aws/frontend.yml": "cloudformation",
-    "**/aws/backend-view-counter.yml": "cloudformation",
-    "**/aws/backend-prerequisites.yml": "cloudformation",
-    "**/aws/base-infrastructure.yml": "cloudformation"
+    "**/aws/*.yml": "cloudformation",
   }
 }

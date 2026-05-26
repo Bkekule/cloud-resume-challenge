@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Cleanup Dead Code",
+  "description": "After all spec tasks are completed, scan the repo for dead files and unused code left behind during implementation and remove them.",
+  "version": "1",
+  "when": {
+    "type": "postTaskExecution"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "All spec tasks are now complete. Scan the repository for any dead files, unused imports, orphaned components, and unreferenced code that remain after the implementation. Remove them. Focus on: unused source files that are no longer imported anywhere, dead CSS that no longer applies to any component, orphaned test files for removed modules, and any other leftover artifacts. Do not remove configuration files, documentation, or generated files unless they are clearly obsolete."
+  }
+}
