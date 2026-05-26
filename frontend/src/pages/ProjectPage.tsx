@@ -1,6 +1,6 @@
 import { useParams, NavLink } from "react-router-dom";
 import "css/pages/projects.css";
-import projectsData from "data/projectsData";
+import projectsData from "data/projectsData.json";
 import { ChevronLeft } from "lucide-react";
 import DOMPurify from "dompurify";
 

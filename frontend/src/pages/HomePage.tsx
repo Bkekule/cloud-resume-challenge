@@ -3,7 +3,7 @@ import profile_picture from "imgs/profile-picture.jpg";
 import PostItem from "comps/home/PostItem";
 import ViewCounter from "comps/home/ViewCounter";
 import { useViewCounter } from "comps/home/useViewCounter";
-import blogsData from "data/blogsData";
+import blogsData from "data/blogsData.json";
 import socialsLinks from "data/socialsLinks";
 import {
   FacebookLogoIcon,

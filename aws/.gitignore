@@ -2,3 +2,4 @@
 .venv/
 sam-tests/
 __pycache__/
+.pytest_cache/

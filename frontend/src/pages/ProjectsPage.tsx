@@ -1,7 +1,7 @@
 import { useMediaQuery } from "comps/Utils";
 import ProjectItem from "comps/projects/ProjectItem";
 import "css/pages/projects.css";
-import projectsData from "data/projectsData";
+import projectsData from "data/projectsData.json";
 
 export default function ProjectsPage() {
   const isPhone = useMediaQuery("(max-width: 768px)");
