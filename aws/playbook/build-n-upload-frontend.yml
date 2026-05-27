@@ -8,6 +8,7 @@
     env: dev
     frontend_dir: "{{ [playbook_dir, '..', '..', 'frontend'] | path_join }}"
     build_dir: "{{ [frontend_dir, 'dist'] | path_join }}"
+    resume_json_path: "{{ [frontend_dir, 'src', 'data', 'resume.json'] | path_join }}"
 
   pre_tasks:
     - name: Validate environment selection
@@ -30,17 +31,13 @@
           - bucket_name is defined
           - region is defined
           - frontend_stack_name is defined
-          - aws_access_key_id is defined
-          - aws_secret_access_key is defined
-        fail_msg: "Missing required vars: 'bucket_name', 'region', 'frontend_stack_name', and/or AWS credentials"
+        fail_msg: "Missing required vars: 'bucket_name', 'region', 'frontend_stack_name'."
         quiet: false
 
     - name: Get frontend stack outputs
       amazon.aws.cloudformation_info:
         stack_name: "{{ frontend_stack_name }}"
         region: "{{ region }}"
-        aws_access_key_id: "{{ aws_access_key_id }}"
-        aws_secret_access_key: "{{ aws_secret_access_key }}"
       register: frontend_stack_info
 
     - name: Set cloudfront_distribution_id from frontend stack
@@ -70,6 +67,23 @@
         cmd: npm install
         chdir: "{{ frontend_dir }}"
       when: not lockfile.stat.exists
+
+    - name: Ensure jq is available
+      ansible.builtin.command: jq --version
+      changed_when: false
+
+    - name: Inject contact PII from Vault into resume.json
+      ansible.builtin.shell: |
+        jq --arg email "{{ vite_contact_email }}" \
+           --arg phone "{{ vite_contact_phone }}" \
+           --arg addr "{{ vite_contact_address }}" \
+           '.sidebar.contact.email = $email |
+            .sidebar.contact.phone = $phone |
+            .sidebar.contact.location.address = $addr' \
+           "{{ resume_json_path }}" > "{{ resume_json_path }}.tmp" \
+        && mv "{{ resume_json_path }}.tmp" "{{ resume_json_path }}"
+      args:
+        chdir: "{{ frontend_dir }}"
 
     - name: Build frontend
       ansible.builtin.command:
@@ -105,8 +119,6 @@
         mode: put
         region: "{{ region }}"
         overwrite: always
-        aws_access_key_id: "{{ aws_access_key_id }}"
-        aws_secret_access_key: "{{ aws_secret_access_key }}"
       loop: "{{ built_files.files }}"
 
     - name: Create CloudFront invalidation for all paths
@@ -114,8 +126,6 @@
         distribution_id: "{{ cloudfront_distribution_id }}"
         target_paths:
           - "/*"
-        aws_access_key_id: "{{ aws_access_key_id }}"
-        aws_secret_access_key: "{{ aws_secret_access_key }}"
       register: invalidation
 
     - name: Show invalidation details
